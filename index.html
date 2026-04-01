@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Weather Prediction Dashboard</h1>
+        <p></p>
+    </header>
+    <main class="dashboard">
+        <section class="card">
+            <h2>EDA: Average Monthly Temperature (C)</h2>
+            <div id="bar-chart" class="chart-container"></div>
+        </section>
+        <section class="card">
+            <h2>EDA: Temperature vs Humidity</h2>
+            <div id="scatter-chart" class="chart-container"></div>
+        </section>
+        <section class="card large">
+            <h2>ML Evaluation: Actual vs Predicted Temperature</h2>
+            <div id="ml-metrics" class="metrics"></div>
+            <div id="ml-chart" class="chart-container"></div>
+        </section>
+
+        <!-- New Interactive Predictor Card -->
+        <section class="card large">
+            <h2>Temperature Predictor</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Enter custom weather conditions below. The dashboard will use our trained Linear Regression model to calculate the prediction live.</p>
+            <form id="prediction-form" class="prediction-form">
+                <div class="input-group">
+                    <label>Humidity (0.0 - 1.0)</label>
+                    <input type="number" step="0.01" id="input-humidity" placeholder="e.g. 0.65" required>
+                </div>
+                <div class="input-group">
+                    <label>Wind Speed (km/h)</label>
+                    <input type="number" step="0.1" id="input-wind" placeholder="e.g. 12.5" required>
+                </div>
+                <div class="input-group">
+                    <label>Pressure (millibars)</label>
+                    <input type="number" step="0.1" id="input-pressure" placeholder="e.g. 1010" required>
+                </div>
+                <div class="input-group">
+                    <label>Visibility (km)</label>
+                    <input type="number" step="0.1" id="input-visibility" placeholder="e.g. 10.0" required>
+                </div>
+                <button type="submit" class="predict-btn">Calculate Prediction</button>
+            </form>
+            <div id="prediction-result" class="metric-box result-box" style="margin-top: 1.5rem; text-align: center; display: none;">
+                Estimated Temperature: <span style="font-size: 2.2rem; display: block; margin-top: 5px;">-- °C</span>
+            </div>
+        </section>
+    </main>
+    <div id="tooltip" class="tooltip"></div>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
